@@ -19,7 +19,8 @@ Tinkercad provides a simulation environment where this circuit can be virtually 
 
 
 ## Circuit Diagram:
- 
+<img width="599" height="359" alt="image" src="https://github.com/user-attachments/assets/a9979876-5808-4af2-81d3-0e168d646b48" />
+
 ## Procedure: //Modify the procedure based on your circuit
 
 Step 1: Set Up the Tinkercad Environment
@@ -53,14 +54,55 @@ Step 7: Save Your Work
 
 
 ## Code:
-
+      #define trigPin 9
+      #define echoPin 10
+      #define ledPin 7
+      
+      long duration;
+      int distance;
+      
+      void setup()
+      {
+        pinMode(trigPin, OUTPUT);
+        pinMode(echoPin, INPUT);
+        pinMode(ledPin, OUTPUT);
+      
+        Serial.begin(9600);
+      }
+      
+      void loop()
+      {
+        digitalWrite(trigPin, LOW);
+        delayMicroseconds(2);
+      
+        digitalWrite(trigPin, HIGH);
+        delayMicroseconds(10);
+        digitalWrite(trigPin, LOW);
+      
+        duration = pulseIn(echoPin, HIGH);
+      
+        distance = duration * 0.034 / 2;
+      
+        Serial.print("Distance: ");
+        Serial.println(distance);
+      
+        if (distance <= 10)
+        {
+          digitalWrite(ledPin, HIGH);
+        }
+        else
+        {
+          digitalWrite(ledPin, LOW);
+        }
+      
+        delay(500);
+      }
 
 ## Output:
- 
+<img width="1359" height="762" alt="image" src="https://github.com/user-attachments/assets/01191160-ca0b-4a98-9683-dbe444aca63f" />
+<img width="1241" height="751" alt="image" src="https://github.com/user-attachments/assets/347df42b-a4bc-4023-abe2-6cf6ef2bb20b" />
+
 
 
 ## Result
-
-
-Result:
 The simulation successfully measured the distance between the ultrasonic sensor  HC-SR04 and the object. The real-time distance values were accurately displayed on the serial monitor in centimeters.
